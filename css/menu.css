@@ -1,0 +1,58 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    background: url('../assets/bg/menu_bg.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+.menu-container {
+    width: 100%;
+    height: 100vh;
+    background: rgba(0,0,0,0.55);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.logo {
+    width: 300px;
+    margin-bottom: 40px;
+    filter: drop-shadow(0 0 10px #fff);
+}
+
+.menu-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.btn {
+    width: 220px;
+    padding: 15px 0;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background: linear-gradient(135deg, #ffbd59, #ff914d);
+    color: #fff;
+    font-size: 20px;
+    font-weight: bold;
+    transition: 0.25s;
+    box-shadow: 0 0 10px rgba(255,140,0,0.5);
+}
+
+.btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 18px rgba(255,150,0,0.9);
+}
+
+.exit {
+    background: linear-gradient(135deg, #ff4d4d, #d23232);
+    box-shadow: 0 0 10px rgba(255,0,0,0.5);
+}
+
+.exit:hover {
+    box-shadow: 0 0 20px rgba(255,0,0,1);
+}

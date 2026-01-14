@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Character - Animal Arena Clash</title>
+    <link rel="stylesheet" href="css/select.css">
+</head>
+
+<body>
+
+    <div class="select-container">
+
+        <h1 class="title">CHOOSE YOUR FIGHTER</h1>
+
+        <div class="character-grid">
+
+            <!-- PITIK -->
+            <div class="char-card" onclick="selectCharacter('pitik')">
+                <img src="assets/characters/pitik_idle.png" class="char-img">
+                <p class="char-name">Pitik</p>
+            </div>
+
+            <!-- ALAP-ALAP -->
+            <div class="char-card" onclick="selectCharacter('alap')">
+                <img src="assets/characters/alap_idle.png" class="char-img">
+                <p class="char-name">Alap-Alap</p>
+            </div>
+
+            <!-- KEBO -->
+            <div class="char-card" onclick="selectCharacter('kebo')">
+                <img src="assets/characters/kebo_idle.png" class="char-img">
+                <p class="char-name">Kebo</p>
+            </div>
+
+            <!-- KITTY -->
+            <div class="char-card" onclick="selectCharacter('kitty')">
+                <img src="assets/characters/kitty_idle.png" class="char-img">
+                <p class="char-name">Kitty</p>
+            </div>
+
+            <!-- SABLE (LOCKED) -->
+            <div class="char-card locked" id="sable-card" onclick="selectCharacter('sable')">
+                <div class="lock-overlay">LOCKED</div>
+                <img src="assets/characters/sable_idle.png" class="char-img locked-img">
+                <p class="char-name">Sable</p>
+            </div>
+
+        </div>
+
+        <!-- STATISTICS BOX -->
+        <div class="stats-container">
+            <h2 id="stat-name">Select a Character</h2>
+
+            <p><strong>Strength:</strong> <span id="stat-str">-</span></p>
+            <p><strong>Speed:</strong> <span id="stat-spd">-</span></p>
+            <p><strong>Defense:</strong> <span id="stat-def">-</span></p>
+            <p><strong>Style:</strong> <span id="stat-sty">-</span></p>
+
+            <button id="selectBtn" onclick="confirmSelect()" disabled class="select-btn">
+                SELECT
+            </button>
+        </div>
+
+    </div>
+
+    <script src="js/character.js"></script>
+    <script src="js/select.js"></script>
+
+</body>
+</html>

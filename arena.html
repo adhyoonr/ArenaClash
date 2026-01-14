@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Arena - Animal Arena Clash</title>
+
+<link rel="stylesheet" href="css/arena.css">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="arena-container">
+
+        <!-- ===== HUD ===== -->
+        <div class="hud">
+            <div class="hp-box">
+                <p class="hp-name" id="pName">Player</p>
+                <div class="hp-bar-bg">
+                    <div class="hp-bar" id="playerHP"></div>
+                </div>
+            </div>
+
+            <div class="hp-box">
+                <p class="hp-name" id="eName">Enemy</p>
+                <div class="hp-bar-bg">
+                    <div class="hp-bar enemy" id="enemyHP"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== PLAYER ===== -->
+        <div id="playerWrap" class="sprite-wrap face-right">
+            <img id="playerSprite" class="player-sprite combat-idle" src="assets/characters/player.png" alt="Player">
+        </div>
+
+        <!-- ===== ENEMY ===== -->
+        <div id="enemyWrap" class="sprite-wrap face-left" style="left: 70%;">
+            <img id="enemySprite" class="enemy-sprite combat-idle" src="assets/characters/enemy.png" alt="Enemy">
+        </div>
+
+        <!-- ===== DROP ITEM LAYER ===== -->
+        <div id="dropLayer"></div>
+
+    </div>
+
+    <!-- ===== SCRIPT ===== -->
+
+<script src="js/character.js"></script>
+<script src="js/sprite.js"></script>
+<script src="js/enemy.js"></script>
+<script src="js/battle.js"></script>
+<script src="js/reward.js"></script> 
+
+    <!-- TESTING: Auto spawn items every 3 seconds -->
+<script>
+    // Initialize player HP if not defined
+    if (typeof playerHP === "undefined") {
+        window.playerHP = 100;
+    }
+    
+    // Auto spawn for testing
+    setInterval(() => {
+        spawnRewardDrop(); // 🔥 GANTI DARI spawnDrop()
+    }, 3000);
+</script>
+
+</body>
+</html>

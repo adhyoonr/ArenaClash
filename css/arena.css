@@ -1,0 +1,167 @@
+/* =========================
+   BASE
+========================= */
+html, body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(180deg, #1a4d5c 0%, #0a1f2e 100%);
+}
+
+/* =========================
+   ARENA
+========================= */
+.arena-container {
+    width: 100%;
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+}
+
+/* =========================
+   HUD (PALING ATAS)
+========================= */
+.hud {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    box-sizing: border-box;
+    z-index: 50;
+    pointer-events: none;
+}
+
+.hp-box { width: 45%; }
+
+.hp-name {
+    color: #f5e6c8;
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    text-shadow: 0 2px 6px rgba(0,0,0,.8);
+}
+
+/* =========================
+   HP BAR
+========================= */
+.hp-bar-bg {
+    height: 18px;
+    background: rgba(0,0,0,.5);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.hp-bar {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg,#00ff55,#00cc44);
+    transition: width .3s;
+}
+
+.hp-bar.enemy {
+    background: linear-gradient(90deg,#ff4444,#cc0000);
+}
+
+/* =========================
+   SPRITE
+========================= */
+.sprite-wrap {
+    position: absolute;
+    bottom: 20px;
+    transform-origin: bottom center;
+    z-index: 10;
+}
+
+.face-left img { transform: scaleX(-1); }
+.face-right img { transform: scaleX(1); }
+
+.player-sprite,
+.enemy-sprite {
+    width: 180px;
+    image-rendering: pixelated;
+    display: block;
+}
+
+
+/* =========================
+   DROP SYSTEM (FINAL - TEXT BASED)
+========================= */
+#dropLayer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 20;
+    /*overflow: hidden;*/
+}
+
+.reward-drop {
+    position: absolute;
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 28px;
+    background: rgba(0,0,0,0.35);
+    border-radius: 50%;
+
+    pointer-events: auto;
+    cursor: pointer;
+
+    user-select: none;
+    filter: drop-shadow(0 0 8px rgba(255,255,255,0.6));
+}
+
+/* setelah mendarat */
+.reward-drop.landed {
+    animation: itemFloat 1.4s ease-in-out infinite;
+}
+
+/* floating idle */
+@keyframes itemFloat {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+}
+
+/* pickup animation */
+.reward-drop.picked-up {
+    animation: pickupPop 0.35s ease-out forwards;
+}
+
+@keyframes pickupPop {
+    0% { transform: scale(1); opacity: 1; }
+    100% { transform: scale(1.6); opacity: 0; }
+}
+
+/* =========================
+   DROP ITEM
+========================= */
+.drop-item {
+    position: absolute;
+    width: 48px;
+    height: 48px;
+    image-rendering: pixelated;
+    pointer-events: auto;
+    z-index: 15;
+}
+
+.drop-item.landed {
+    animation: itemFloat 1.5s ease-in-out infinite;
+}
+
+@keyframes itemFloat {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+}
+
